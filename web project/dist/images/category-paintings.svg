@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1d6"/>
+      <stop offset="0.44" stop-color="#ff6b35"/>
+      <stop offset="1" stop-color="#19120f"/>
+    </linearGradient>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4"/>
+      <feColorMatrix type="saturate" values="0.35"/>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <g filter="url(#paper)" opacity="0.95">
+    <path d="M-60 604C135 449 274 493 454 312C631 134 811 101 1280 172V860H-60Z" fill="#101820"/>
+    <path d="M36 676C256 469 385 641 547 416C690 216 912 188 1238 354V874H36Z" fill="#f7c548" opacity="0.9"/>
+    <path d="M-18 248C160 154 307 226 448 169C588 112 790 1 1215 49V270C845 252 682 354 477 373C277 390 146 338 -18 437Z" fill="#9d4edd" opacity="0.82"/>
+    <path d="M170 798C263 628 359 535 520 522C676 510 746 584 912 479C1018 412 1116 406 1232 428V812Z" fill="#06b6d4" opacity="0.75"/>
+    <path d="M120 190C218 330 339 377 512 307" fill="none" stroke="#fffaf1" stroke-width="24" stroke-linecap="round" opacity="0.72"/>
+    <path d="M742 116C841 183 954 181 1062 119" fill="none" stroke="#ff6b35" stroke-width="30" stroke-linecap="round" opacity="0.86"/>
+  </g>
+</svg>

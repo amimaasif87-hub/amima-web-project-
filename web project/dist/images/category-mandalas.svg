@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#17120f"/>
+  <g transform="translate(600 400)" fill="none">
+    <circle r="300" stroke="#f8efe1" stroke-width="5" opacity="0.65"/>
+    <circle r="248" stroke="#9d4edd" stroke-width="6"/>
+    <circle r="188" stroke="#f8efe1" stroke-width="3" opacity="0.75"/>
+    <circle r="112" stroke="#ff6b35" stroke-width="5"/>
+    <circle r="48" stroke="#f8efe1" stroke-width="4"/>
+    <g stroke="#f8efe1" stroke-width="4" opacity="0.82">
+      <path id="petal" d="M0-304C34-243 34-188 0-128C-34-188-34-243 0-304Z"/>
+      <use href="#petal" transform="rotate(30)"/>
+      <use href="#petal" transform="rotate(60)"/>
+      <use href="#petal" transform="rotate(90)"/>
+      <use href="#petal" transform="rotate(120)"/>
+      <use href="#petal" transform="rotate(150)"/>
+      <use href="#petal" transform="rotate(180)"/>
+      <use href="#petal" transform="rotate(210)"/>
+      <use href="#petal" transform="rotate(240)"/>
+      <use href="#petal" transform="rotate(270)"/>
+      <use href="#petal" transform="rotate(300)"/>
+      <use href="#petal" transform="rotate(330)"/>
+    </g>
+    <g stroke="#ff6b35" stroke-width="3" opacity="0.72">
+      <path id="ray" d="M0-68L26-170L0-246L-26-170Z"/>
+      <use href="#ray" transform="rotate(45)"/>
+      <use href="#ray" transform="rotate(90)"/>
+      <use href="#ray" transform="rotate(135)"/>
+      <use href="#ray" transform="rotate(180)"/>
+      <use href="#ray" transform="rotate(225)"/>
+      <use href="#ray" transform="rotate(270)"/>
+      <use href="#ray" transform="rotate(315)"/>
+    </g>
+  </g>
+</svg>

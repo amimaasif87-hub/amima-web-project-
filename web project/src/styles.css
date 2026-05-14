@@ -1,0 +1,451 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: #fffaf1;
+  color: #17120f;
+}
+
+button {
+  cursor: none;
+}
+
+.living-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  mix-blend-mode: screen;
+}
+
+.hero-scene,
+.category-card,
+.gallery-card {
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+
+.paint-stroke-word {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 1rem 0.6rem;
+}
+
+.paint-stroke-word::before {
+  position: absolute;
+  inset: 18% -4% 6%;
+  content: "";
+  z-index: -1;
+  border-radius: 999px 52% 64% 46%;
+  background:
+    linear-gradient(90deg, rgba(255,107,53,0.92), rgba(157,78,221,0.78), rgba(6,182,212,0.58)),
+    repeating-linear-gradient(95deg, rgba(255,255,255,0.22) 0 8px, transparent 9px 18px);
+  filter: saturate(1.08);
+  transform-origin: left center;
+  animation: brushSweep 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.paint-stroke-word::after {
+  position: absolute;
+  left: 4%;
+  right: 6%;
+  bottom: 0.2rem;
+  height: 0.42rem;
+  content: "";
+  border-radius: 999px;
+  background: linear-gradient(90deg, #17120f, rgba(23,18,15,0.2), transparent);
+  transform-origin: left center;
+  animation: brushUnderline 2.4s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.paint-stroke-word h1 {
+  position: relative;
+  text-shadow: 0 2px 0 rgba(255,255,255,0.5);
+}
+
+.category-card::after,
+.gallery-card::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 12%, rgba(255,255,255,0.26), transparent 34%);
+  opacity: 0;
+  transform: translateX(-40%);
+  transition: opacity 0.5s ease, transform 0.7s ease;
+}
+
+.category-card:hover::after,
+.gallery-card:hover::after {
+  opacity: 1;
+  transform: translateX(40%);
+}
+
+.group:hover .living-layer {
+  opacity: 0.7;
+}
+
+.living-water {
+  background:
+    linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.18), transparent 36%),
+    repeating-linear-gradient(180deg, transparent 0 18px, rgba(157,78,221,0.14) 19px 21px, transparent 22px 42px);
+  animation: driftWater 4.8s ease-in-out infinite alternate;
+}
+
+.living-clouds {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.22), transparent 20%),
+    radial-gradient(circle at 62% 12%, rgba(157,78,221,0.18), transparent 18%),
+    radial-gradient(circle at 80% 56%, rgba(255,255,255,0.2), transparent 22%);
+  filter: blur(12px);
+  animation: breatheClouds 6s ease-in-out infinite alternate;
+}
+
+.living-embers {
+  background:
+    radial-gradient(circle at 30% 80%, rgba(255,107,53,0.42), transparent 4%),
+    radial-gradient(circle at 65% 72%, rgba(255,196,112,0.36), transparent 3%),
+    radial-gradient(circle at 76% 32%, rgba(157,78,221,0.24), transparent 5%);
+  animation: emberFloat 3.7s ease-in-out infinite alternate;
+}
+
+.studio-processing {
+  filter: saturate(1.45) contrast(1.1) blur(2px);
+  animation: scanBrush 1.2s linear infinite;
+}
+
+.studio-finished {
+  filter: saturate(1.75) contrast(1.18) hue-rotate(14deg);
+}
+
+.realism-processing {
+  filter: saturate(1.15) contrast(1.12) blur(1px);
+  transform: scale(1.02);
+}
+
+.realism-enhanced {
+  filter: saturate(1.22) contrast(1.18) brightness(1.05);
+  transform: scale(1.018);
+}
+
+.realism-scan {
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.62), transparent);
+  mix-blend-mode: screen;
+  animation: realismScan 1.45s ease-in-out infinite;
+}
+
+.quote-tutor-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-tutor-stage::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(115deg, transparent, rgba(255, 107, 53, 0.12), transparent);
+  animation: tutorBoardGlow 3.6s ease-in-out infinite;
+}
+
+.quote-tutor-stage > * {
+  position: relative;
+}
+
+.quote-tutor-person {
+  position: relative;
+  min-height: 132px;
+  animation: tutorFloat 2.8s ease-in-out infinite;
+}
+
+.quote-tutor-head {
+  position: absolute;
+  left: 28px;
+  top: 8px;
+  width: 64px;
+  height: 64px;
+  border: 3px solid #17120f;
+  border-radius: 50%;
+  background: #ffd8b8;
+  box-shadow: 8px 8px 0 rgba(255, 107, 53, 0.18);
+}
+
+.quote-eye {
+  position: absolute;
+  top: 24px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #17120f;
+  animation: tutorBlink 4s ease-in-out infinite;
+}
+
+.quote-eye-left {
+  left: 18px;
+}
+
+.quote-eye-right {
+  right: 18px;
+}
+
+.quote-mouth {
+  position: absolute;
+  left: 23px;
+  bottom: 16px;
+  width: 18px;
+  height: 8px;
+  border-radius: 999px;
+  background: #17120f;
+  animation: tutorTalk 0.58s ease-in-out infinite alternate;
+}
+
+.quote-tutor-body {
+  position: absolute;
+  left: 22px;
+  top: 70px;
+  width: 76px;
+  height: 52px;
+  border-radius: 26px 26px 16px 16px;
+  background: linear-gradient(135deg, #9d4edd, #ff6b35);
+  box-shadow: 0 18px 40px rgba(68, 50, 34, 0.14);
+}
+
+.quote-pointer {
+  position: absolute;
+  left: 82px;
+  top: 72px;
+  width: 66px;
+  height: 5px;
+  border-radius: 999px;
+  background: #17120f;
+  transform-origin: left center;
+  animation: tutorPoint 1.6s ease-in-out infinite alternate;
+}
+
+.quote-pointer::after {
+  position: absolute;
+  right: -9px;
+  top: -7px;
+  width: 0;
+  height: 0;
+  content: "";
+  border-bottom: 9px solid transparent;
+  border-left: 14px solid #17120f;
+  border-top: 9px solid transparent;
+}
+
+.quote-board {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 1rem;
+}
+
+.quote-board::after {
+  position: absolute;
+  left: -30%;
+  top: 0;
+  width: 30%;
+  height: 100%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+  animation: tutorSweep 3.2s ease-in-out infinite;
+}
+
+.quote-type-line {
+  position: relative;
+}
+
+.quote-type-line::after {
+  display: inline-block;
+  width: 0.5rem;
+  height: 1rem;
+  margin-left: 0.2rem;
+  content: "";
+  border-right: 2px solid #ff6b35;
+  vertical-align: -0.14rem;
+  animation: tutorCaret 0.82s steps(1) infinite;
+}
+
+.quote-speaking-dots {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.quote-speaking-dots i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #ff6b35;
+  animation: tutorDots 0.9s ease-in-out infinite alternate;
+}
+
+.quote-speaking-dots i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.quote-speaking-dots i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
+
+@keyframes driftWater {
+  from { transform: translate3d(-2%, -1%, 0) scale(1.02); }
+  to { transform: translate3d(2%, 2%, 0) scale(1.06); }
+}
+
+@keyframes breatheClouds {
+  from { transform: translate3d(-4%, 1%, 0) scale(1.04); }
+  to { transform: translate3d(4%, -2%, 0) scale(1.12); }
+}
+
+@keyframes emberFloat {
+  from { transform: translate3d(0, 4%, 0) scale(1); }
+  to { transform: translate3d(3%, -5%, 0) scale(1.1); }
+}
+
+@keyframes equalize {
+  from { transform: scaleY(0.42); opacity: 0.45; }
+  to { transform: scaleY(1); opacity: 0.92; }
+}
+
+@keyframes scanBrush {
+  from { clip-path: inset(0 0 0 0); }
+  50% { clip-path: inset(2% 0 3% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes brushSweep {
+  from {
+    opacity: 0;
+    transform: scaleX(0) rotate(-2deg);
+  }
+  42% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1) rotate(-2deg);
+  }
+}
+
+@keyframes brushUnderline {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 0.72;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes realismScan {
+  from {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(430%);
+    opacity: 0;
+  }
+}
+
+@keyframes tutorBoardGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateX(-18%);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(18%);
+  }
+}
+
+@keyframes tutorFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1deg);
+  }
+}
+
+@keyframes tutorBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes tutorTalk {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1.2);
+  }
+}
+
+@keyframes tutorPoint {
+  from {
+    transform: rotate(-8deg) translateX(0);
+  }
+  to {
+    transform: rotate(5deg) translateX(8px);
+  }
+}
+
+@keyframes tutorSweep {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(460%);
+  }
+}
+
+@keyframes tutorCaret {
+  0%, 48% {
+    opacity: 1;
+  }
+  49%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tutorDots {
+  from {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 768px) {
+  button {
+    cursor: pointer;
+  }
+}
